@@ -1,0 +1,60 @@
+`timescale 1ns/1ps
+
+module traffic_controller_tb;
+
+    reg clk;
+    reg reset;
+    reg switch1, switch2, switch3, switch4;
+
+    wire ew_red, ew_yellow, ew_green;
+    wire we_red, we_yellow, we_green;
+    wire ns_red, ns_yellow, ns_green;
+    wire sn_red, sn_yellow, sn_green;
+    wire ambulance_lighte, ambulance_lightw, ambulance_lightn, ambulance_lights;
+
+    traffic_controller uut (
+        .clk(clk),
+        .reset(reset),
+        .switch1(switch1),
+        .switch2(switch2),
+        .switch3(switch3),
+        .switch4(switch4),
+        .ew_red(ew_red), .ew_yellow(ew_yellow), .ew_green(ew_green),
+        .we_red(we_red), .we_yellow(we_yellow), .we_green(we_green),
+        .ns_red(ns_red), .ns_yellow(ns_yellow), .ns_green(ns_green),
+        .sn_red(sn_red), .sn_yellow(sn_yellow), .sn_green(sn_green),
+        .ambulance_lighte(ambulance_lighte),
+        .ambulance_lightw(ambulance_lightw),
+        .ambulance_lightn(ambulance_lightn),
+        .ambulance_lights(ambulance_lights)
+    );
+
+    initial begin
+        clk = 0;
+        forever #5 clk = ~clk;
+    end
+
+    initial begin
+        $dumpfile("traffic_controller_tb.vcd");
+        $dumpvars(0, traffic_controller_tb);
+    end
+
+    initial begin
+        reset = 1;
+        switch1 = 0; switch2 = 0; switch3 = 0; switch4 = 0;
+        #20 reset = 0;
+        #200;
+        switch1 = 1; #50; switch1 = 0;
+        #100;
+        switch2 = 1; #50; switch2 = 0;
+        #100;
+        switch3 = 1; #50; switch3 = 0;
+        #100;
+        switch4 = 1; #50; switch4 = 0;
+        #200;
+        $finish;
+    end
+
+endmodule
+
+
